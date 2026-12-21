@@ -1,0 +1,22 @@
+name: Test install
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  scoop:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Scoop
+        shell: pwsh
+        run: |
+          iex "& {$(irm get.scoop.sh)} -RunAsAdmin"
+          Join-Path (Resolve-Path ~).Path "scoop\shims" >> $env:GITHUB_PATH
+      - name: Install TidyDeps from this bucket
+        shell: pwsh
+        run: |
+          scoop bucket add tidydeps $env:GITHUB_WORKSPACE
+          scoop install tidydeps/tidydeps
+          tidydeps --version
+          tidydeps-cli --version

@@ -1,0 +1,52 @@
+{
+  "version": "0.2.1",
+  "description": "Find and clear build folders, package caches and old installers on every drive.",
+  "homepage": "https://tidydeps.com",
+  "license": {
+    "identifier": "Proprietary",
+    "url": "https://tidydeps.com/terms"
+  },
+  "notes": "Free to scan and clear up to 1 GB. Unlock unlimited clearing at https://tidydeps.com/#pricing",
+  "architecture": {
+    "64bit": {
+      "url": [
+        "https://tidydeps.com/downloads/TidyDeps-0.2.1-windows.exe#/TidyDeps.exe",
+        "https://tidydeps.com/downloads/TidyDeps-0.2.1-windows-cli.exe#/tidydeps-cli.exe"
+      ],
+      "hash": [
+        "b2e4f55c6f97de0d0f83a33d762ff35b3ba6e93a2b6177be3a77e82017f0f748",
+        "6c26c16b6fc4d06c241a1155ca7f67f364773e6ec3c32a7dc44feb7379c9bcac"
+      ]
+    }
+  },
+  "bin": [
+    "tidydeps-cli.exe",
+    [
+      "tidydeps-cli.exe",
+      "tidydeps"
+    ]
+  ],
+  "shortcuts": [
+    [
+      "TidyDeps.exe",
+      "TidyDeps"
+    ]
+  ],
+  "checkver": {
+    "url": "https://tidydeps.com/downloads/latest.json",
+    "jsonpath": "$.version"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": [
+          "https://tidydeps.com/downloads/TidyDeps-$version-windows.exe#/TidyDeps.exe",
+          "https://tidydeps.com/downloads/TidyDeps-$version-windows-cli.exe#/tidydeps-cli.exe"
+        ]
+      }
+    },
+    "hash": {
+      "url": "https://tidydeps.com/downloads/TidyDeps-$version-SHA256SUMS.txt"
+    }
+  }
+}

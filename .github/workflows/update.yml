@@ -1,0 +1,21 @@
+name: Update manifest
+# Picks up new TidyDeps releases from tidydeps.com. Also run by hand after a release.
+on:
+  schedule: [{ cron: "17 */3 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/update.sh
+      - name: Commit if changed
+        run: |
+          git diff --quiet && { echo "Already current"; exit 0; }
+          v=$(jq -r .version bucket/tidydeps.json)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "tidydeps $v"
+          git push
